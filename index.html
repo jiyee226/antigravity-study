@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>지하철 하차 알림 & 갓생 미션 웹 앱</title>
+  <!-- Google Fonts Outfit & Pretendard CDN -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 모바일 폰 래퍼 -->
+  <div class="phone-container">
+    
+    <!-- 헤더 -->
+    <header class="app-header">
+      <div class="header-logo">
+        <span class="logo-emoji">🚇</span>
+        <h1>SubwayFocus</h1>
+      </div>
+      <div class="header-actions">
+        <span class="user-info">우지이 (2026130548)</span>
+        <button id="btn-settings" class="icon-button" title="설정">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" class="icon-svg">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.43l-1.003.828c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.43l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- SPA 메인 콘텐츠 영역 -->
+    <main class="app-main">
+      
+      <!-- 1. 미션 설정 탭 -->
+      <section id="tab-setup" class="tab-content active">
+        <div class="section-title">
+          <h2>갓생 미션 설정</h2>
+          <p>등하교 시간, 알차게 활용해 볼까요?</p>
+        </div>
+
+        <div class="card card-glow">
+          <h3 class="card-title"><span class="emoji">🚇</span> 지하철 경로 선택</h3>
+          
+          <div class="input-group">
+            <label for="select-start">출발역</label>
+            <select id="select-start">
+              <option value="A" selected>역A</option>
+              <option value="B">역B</option>
+              <option value="C">역C</option>
+              <option value="D">역D</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="select-end">목적지역</label>
+            <select id="select-end">
+              <option value="A">역A</option>
+              <option value="B">역B</option>
+              <option value="C">역C</option>
+              <option value="D" selected>역D</option>
+            </select>
+          </div>
+
+          <div class="path-preview" id="path-preview-text">
+            경로: 역A → 역D (총 소요 시간: 6분)
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title"><span class="emoji">🔔</span> 하차 알림 시점</h3>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="alarm-timing" value="0" checked>
+              <span class="custom-radio"></span>
+              목적지 도착 시 (정각)
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="alarm-timing" value="1">
+              <span class="custom-radio"></span>
+              1정거장 전 (2분 전)
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="alarm-timing" value="2">
+              <span class="custom-radio"></span>
+              2정거장 전 (4분 전)
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title"><span class="emoji">✏️</span> 미션 카테고리</h3>
+          <div class="mission-selector">
+            <div class="mission-option active" data-category="vocab">
+              <span class="option-icon">🔤</span>
+              <span class="option-title">영어 단어 암기</span>
+              <span class="option-desc">플래시카드로 단어 외우기</span>
+            </div>
+            <div class="mission-option" data-category="newsletter">
+              <span class="option-icon">📰</span>
+              <span class="option-title">뉴스레터 읽기</span>
+              <span class="option-desc">오늘의 이슈 & 지식 읽기</span>
+            </div>
+            <div class="mission-option" data-category="reading">
+              <span class="option-icon">📚</span>
+              <span class="option-title">자유 독서</span>
+              <span class="option-desc">나만의 도서 및 메모 기록</span>
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-start-mission" class="primary-button">
+          <span>미션 시작하기</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="btn-icon">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+      </section>
+
+      <!-- 2. 미션 수행 탭 -->
+      <section id="tab-execute" class="tab-content">
+        <div class="timer-card">
+          <div class="timer-info">
+            <span class="journey-status" id="journey-status-text">역A → 역D 이동 중</span>
+            <div class="timer-countdown" id="timer-display">06:00</div>
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" id="timer-progress" style="width: 100%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 미션 동적 콘텐츠 영역 -->
+        <div class="mission-workplace card">
+          <h3 class="workplace-title" id="workplace-mission-title">미션 수행</h3>
+          
+          <!-- 미션 1: 영어 단어 암기 (플래시 카드) -->
+          <div id="mission-vocab-container" class="mission-sub-content active">
+            <div class="flashcard-container">
+              <div class="flashcard" id="flashcard">
+                <div class="card-face card-front">
+                  <div class="card-word" id="vocab-word">Antigravity</div>
+                  <div class="card-tip">클릭해서 뜻 확인하기</div>
+                </div>
+                <div class="card-face card-back">
+                  <div class="card-meaning" id="vocab-meaning">무중력, 중력을 제어하는 힘</div>
+                  <div class="card-example" id="vocab-example">Developing an antigravity device.</div>
+                </div>
+              </div>
+            </div>
+            <div class="vocab-controls">
+              <button id="btn-vocab-prev" class="secondary-button compact-btn">이전</button>
+              <span id="vocab-progress" class="vocab-indicator">1 / 3</span>
+              <button id="btn-vocab-next" class="secondary-button compact-btn">다음</button>
+            </div>
+          </div>
+
+          <!-- 미션 2: 뉴스레터 읽기 -->
+          <div id="mission-newsletter-container" class="mission-sub-content">
+            <div class="newsletter-article">
+              <h4 id="newsletter-title" class="article-title">AI 트렌드: 초거대 AI와 우리의 일상</h4>
+              <div id="newsletter-text" class="article-body">
+                최근 인공지능 기술은 생성형 모델을 넘어 자율적으로 의사를 결정하고 행동하는 에이전트(Agentic AI) 형태로 진화하고 있습니다. 일상적인 반복 업무를 대행할 뿐만 아니라 복잡한 코딩 문제 해결, 기획안 작성 등 고도의 전문성을 필요로 하는 분야까지 침투하고 있습니다. 이에 따라 단순 지식 습득보다는 문제를 올바르게 정의하고 AI와 협업하는 능력이 대학교육에서도 화두로 떠오르고 있습니다. 사회학적인 관점에서도 기술의 발전이 노동 시장과 사회 구조에 미치는 영향에 대한 심도 있는 분석이 필요한 시점입니다.
+              </div>
+            </div>
+            <div class="newsletter-pagination">
+              <button id="btn-news-prev" class="secondary-button compact-btn">이전 글</button>
+              <span id="news-indicator" class="vocab-indicator">1 / 3</span>
+              <button id="btn-news-next" class="secondary-button compact-btn">다음 글</button>
+            </div>
+          </div>
+
+          <!-- 미션 3: 자유 독서 -->
+          <div id="mission-reading-container" class="mission-sub-content">
+            <div class="reading-form">
+              <p class="reading-info">나만의 독서 여정을 메모로 기록해보세요.</p>
+              <div class="input-group">
+                <label for="input-book-title">도서명</label>
+                <input type="text" id="input-book-title" placeholder="읽고 있는 책 제목 입력">
+              </div>
+              <div class="input-row">
+                <div class="input-group">
+                  <label for="input-book-page">시작 페이지</label>
+                  <input type="number" id="input-book-page" min="0" placeholder="0">
+                </div>
+                <div class="input-group">
+                  <label for="input-book-end-page">종료 페이지</label>
+                  <input type="number" id="input-book-end-page" min="0" placeholder="0">
+                </div>
+              </div>
+              <div class="input-group">
+                <label for="textarea-reading-memo">독서 메모 (느낀 점 등)</label>
+                <textarea id="textarea-reading-memo" placeholder="독서 중 떠오른 생각이나 핵심 구절을 적어보세요..."></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 미션 컨트롤 버튼 -->
+        <div class="execute-controls">
+          <button id="btn-cancel-mission" class="danger-button">
+            <span>미션 중단</span>
+          </button>
+          <button id="btn-complete-mission" class="success-button">
+            <span>미션 완료</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. 대시보드 탭 -->
+      <section id="tab-dashboard" class="tab-content">
+        <div class="section-title">
+          <h2>나의 집중 대시보드</h2>
+          <p>지하철에서 보낸 알찬 갓생 기록</p>
+        </div>
+
+        <!-- 누적 통계 카드 -->
+        <div class="card card-glow stats-card">
+          <div class="stats-header">
+            <h3>이번 달 누적 통계</h3>
+            <span class="stats-month" id="stats-current-month">2026년 6월</span>
+          </div>
+          <div class="stats-main">
+            <div class="stats-block">
+              <span class="stats-label">총 집중 시간</span>
+              <span class="stats-value" id="stats-total-time">0분 0초</span>
+            </div>
+            <div class="stats-block">
+              <span class="stats-label">완료한 미션</span>
+              <span class="stats-value" id="stats-total-count">0회</span>
+            </div>
+          </div>
+          
+          <!-- 목표 달성 시각화 (CSS 그래프) -->
+          <div class="stats-graph-container">
+            <div class="graph-label-row">
+              <span>목표 누적 집중 (100분 대비)</span>
+              <span id="graph-percent-text">0%</span>
+            </div>
+            <div class="graph-bar-bg">
+              <div class="graph-bar-fill" id="stats-bar-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 달력 카드 -->
+        <div class="card calendar-card">
+          <div class="calendar-header">
+            <button id="btn-cal-prev" class="cal-nav-btn">&lt;</button>
+            <h3 id="calendar-month-year">2026년 6월</h3>
+            <button id="btn-cal-next" class="cal-nav-btn">&gt;</button>
+          </div>
+          <div class="calendar-grid-header">
+            <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+          </div>
+          <div class="calendar-grid-body" id="calendar-days">
+            <!-- 자바스크립트로 날짜 및 🚊 렌더링 -->
+          </div>
+        </div>
+
+        <!-- 최근 히스토리 목록 -->
+        <div class="card">
+          <h3 class="card-title"><span class="emoji">📝</span> 최근 집중 기록</h3>
+          <div class="history-list" id="history-container">
+            <div class="no-history">아직 완료한 미션 기록이 없습니다.</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 하단 고정 탭 네비게이션 -->
+    <nav class="app-nav">
+      <button class="nav-tab active" data-tab="tab-setup" id="nav-tab-setup">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="nav-icon">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.43l-1.003.828c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.43l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z" />
+        </svg>
+        <span>미션 설정</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-execute" id="nav-tab-execute">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="nav-icon">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z" />
+        </svg>
+        <span>미션 수행</span>
+      </button>
+      <button class="nav-tab" data-tab="tab-dashboard" id="nav-tab-dashboard">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="nav-icon">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5m.75-9 3-3 2.148 2.148A12.061 12.061 0 0 1 16.5 7.605" />
+        </svg>
+        <span>대시보드</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 설정 모달 (Google API Key 입력용) -->
+  <div class="modal-overlay" id="settings-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>설정 (API 관리)</h3>
+        <button id="btn-settings-close" class="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-info">Google Sheets API 또는 Gemini AI 연동 등을 준비하기 위해 구글 API 키를 설정할 수 있습니다.</p>
+        <div class="input-group">
+          <label for="input-api-key">Google API Key</label>
+          <input type="password" id="input-api-key" placeholder="AIzaSy... 또는 키 입력">
+        </div>
+        <div class="api-key-status" id="api-key-status-text">구글 API 키가 등록되지 않았습니다.</div>
+        <div class="github-guide-card">
+          <h4>GitHub Pages 배포 지원</h4>
+          <p>본 코드는 정적 웹사이트이므로 GitHub Pages를 통해 간편하게 호스팅하여 스마트폰 홈화면에 등록(PWA처럼 사용)할 수 있습니다.</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-settings-save" class="primary-button compact-btn">저장하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 하차 준비 알림 모달 (Alarm Overlay) -->
+  <div class="modal-overlay alarm-overlay" id="alarm-modal">
+    <div class="alarm-card">
+      <div class="alarm-rings">🔔</div>
+      <h2 class="alarm-title">하차 준비 알림!</h2>
+      <p class="alarm-desc" id="alarm-modal-text">목적지역 1정거장 전입니다.<br>내릴 준비를 하세요!</p>
+      <button id="btn-alarm-confirm" class="alarm-confirm-button">알림 끄기 & 미션 완료</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
